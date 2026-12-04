@@ -3,7 +3,7 @@
 
 
 
-Get-Help Update-Help -Online
+```Get-Help Update-Help -Online
 
 $chars = @(
     "test",
@@ -11,6 +11,7 @@ $chars = @(
 )
 
 $chars | Where-Object { $_ -like "t*"}
+```
 
 
 ## get command
