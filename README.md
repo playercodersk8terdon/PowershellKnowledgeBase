@@ -3,7 +3,8 @@
 
 
 
-```Get-Help Update-Help -Online
+```powershell
+Get-Help Update-Help -Online
 
 $chars = @(
     "test",
