@@ -1,6 +1,6 @@
 # Powershell Knowledge Base
-```powershell
 ## Get Help
+```powershell
 Get-Help Update-Help -Online
 ```
 ## Character array Example
