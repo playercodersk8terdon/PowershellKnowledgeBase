@@ -1,7 +1,10 @@
 # Powershell Knowledge Base
 ```powershell
+## Get Help
 Get-Help Update-Help -Online
-
+```
+## Character array Example
+```powershell
 $chars = @(
     "test",
     "test2"
