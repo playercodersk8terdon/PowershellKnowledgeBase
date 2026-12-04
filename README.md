@@ -248,7 +248,7 @@ Get-Process | Format-Table -Property Name,Id
 ```powershell
 Start-Process
 Stop-Process
-
+```
 
 ## Viewing System Services
 ```powershell
