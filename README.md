@@ -1,8 +1,4 @@
-# PowershellKnowledgeBase
-# Knowledge base for powershell
-
-
-
+# Powershell Knowledge Base
 ```powershell
 Get-Help Update-Help -Online
 
