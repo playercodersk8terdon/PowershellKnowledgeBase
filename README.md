@@ -24,7 +24,7 @@ Get-Command -Name *Service*
 ```powershell
 $PROFILE | Select-Object *
 ```
-#typing ifconfig now will run Get-NetIPConfiguration
+### Typing ifconfig now will run Get-NetIPConfiguration
 `New-Alias -Name ifconfig -Value Get-NetIPConfiguration #save as "profile" and paste ps1 in sys32/windowspowershell root`
 
 
