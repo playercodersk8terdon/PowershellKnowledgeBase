@@ -14,13 +14,13 @@ $chars | Where-Object { $_ -like "t*"}
 ```
 
 
-## get command
+## Get command
 ```powershell
 Get-Command -Name *Service*
 ```
 
 
-## utilize a profile
+## Utilize a profile
 ```powershell
 $PROFILE | Select-Object *
 ```
@@ -28,12 +28,12 @@ $PROFILE | Select-Object *
 `New-Alias -Name ifconfig -Value Get-NetIPConfiguration #save as "profile" and paste ps1 in sys32/windowspowershell root`
 
 
-## arrays
+## Arrays
 ```powershell
 $zelda = @("link", "kokiri")
 $zelda[0]
 ```
-## hashtables
+## Hashtables
 ```powershell
 $ht = @{
     "hash" = "table";
@@ -42,7 +42,7 @@ $ht = @{
 $ht['hash']
 ```
 
-## if then else elsif
+## If then else elsif
 ```powershell
 if ($x -gt 20){
     write-host "x is greater than 20"
@@ -53,13 +53,13 @@ if ($x -gt 20){
 }
 ```
 
-## for loop
+## For loop
 ```powershell
 for ($i = 1; $i -lt 10; $i++){
     write-host $i
 }
 ```
-## for each
+## For each
 ```powershell
 $test = @('t1','t2')
 foreach ($t in $test){
@@ -67,7 +67,7 @@ foreach ($t in $test){
 }
 ```
 
-## while loop
+## While loop
 ```powershell
 $arrtest = @("zero","one","two","three","four","five")
 $wtest = 0
@@ -77,7 +77,7 @@ while($wtest -ne 6){
 }
 ```
 
-## do while loop
+## Do while loop
 ```powershell
 $arrtest = @("zero","one","two","three","four","five")
 $counter = 0
@@ -87,7 +87,7 @@ Do {
 } while ($counter -ne 6)
 ```
 
-## switch statement
+## Switch statement
 ```powershell
 $work = "GrandCasino"
 Switch($work) {
@@ -98,7 +98,7 @@ Switch($work) {
 ```
 
 
-## create a scheduled task
+## Create a scheduled task
 ```powershell
 $trigger = New-ScheduledTaskTrigger -At 3pm -Daily
 $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-File `C:\Scripts\test.ps1`""
@@ -111,11 +111,11 @@ Get-ScheduledTask -TaskName ""
 Get-ScheduledTask -TaskName "" | Get-ScheduledTaskInfo
 ```
 
-## remove scheduled task
+## Remove scheduled task
 `Unregister-ScheduledTask -TaskName "taskname" -Confirm $false`
 
 
-## scheduled jobs
+## Scheduled jobs
 ```powershell
 $Trigger = New-JobTrigger -Daily -At 3pm
 $Scriptblock = { C:\Scripts\test.ps1 }
@@ -129,18 +129,18 @@ Get-ScheduledJob -Name "test job" | select Name, State
 ## remove scheduled job
 Unregister-ScheduledJob -Name "test job"
 ```
-## windows forms
+## Windows forms
 ## app.poshgui.com to create forms
 
 
-## convert ps to exe file
+## Convert ps to exe file
 ```powershell
 Install-Module -Name ps2exe
 Invoke-PS2EXE .\sourcepath.ps1 .\sourcepath.exe
 ```
 ### File and Data management ############
 
-#get contents of current directory
+# Get contents of current directory
 ```powershell
 Get-ChildItem 
 Get-ChildItem C:\
@@ -171,7 +171,7 @@ $fileSizeget.Sum/1MB
 #Directory
 $fileSizeget = Get-ChildItem -Path "C:\" -Recurse -Force | Measure-Object -Property Length -Sum
 ```
-## Enviroment Variables
+## Environment Variables
 ```powershell
 $env:ProgramFiles
 $env:ProgramData
@@ -188,7 +188,7 @@ if($string -match "Hello"){
 }
 ```
 
-## working with text files
+## Working with text files
 ```powershell
 Set-Content -Path "C:\text.txt" -Value "Ewoks"
 Get-Content -Path "C:\text.txt"
