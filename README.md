@@ -126,8 +126,8 @@ Get-ScheduledJob -Name "test job" | select Name, State
 ## remove scheduled job
 Unregister-ScheduledJob -Name "test job"
 ```
-## Windows forms
-## app.poshgui.com to create forms
+## Windows Forms
+`app.poshgui.com to create forms`
 
 
 ## Convert ps to exe file
