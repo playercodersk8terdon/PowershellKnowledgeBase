@@ -323,3 +323,112 @@ $dnsserv = Get-DnsClientServerAddress -InterfaceAlias Ethernet
 $dnsserv[0].ServerAddresses
 Clear-DnsClientCache
 ```
+## Active Directory Module
+```powershell
+Import-Module ActiveDirectory
+Get-Command -Module ActiveDirectory
+```
+
+## Organizational Units
+```powershell
+New-ADOrganizationalUnit -Name "PSTesting" -Path "DC=test","DC=org"
+New-ADOrganizationalUnit -Name "IT" -Path "OU=Department","DC=test","DC=org"
+```
+
+## Make a New User
+```powershell
+Get-Help New-ADUser
+New-ADUser -Name "John Doe" -SamAccountName "jdoe" -UserPrincipalName "jdoe@test.org"`
+ -Path "OU=IT","OU=Department","DC=test","DC=org" -AccountPassword (ConvertTo-SecureString "Test123!" -AsPlainText -Force)`
+ -Enabled $true
+```
+
+## User Information
+```powershell
+Get-ADUser -Identity "jdoe"
+Get-ADUser -Filter 'Enabled' -eq $true
+$ADUser = Get-ADUser -Identity "jdoe"
+$ADUser.UserPrincipalName
+$ADUser.Enabled
+Get-ADUser -Identity "jdoe" | Select-Object Name,SamAccountName,UserPrincipalName
+$ADUser = Get-ADUser -Identity "jdoe" | Select-Object Name,SamAccountName,UserPrincipalName
+$ADUser
+```
+
+## Setting user information
+```powershell
+Set-ADUser -Identity "jdoe" -Email "john.doe@test.org"
+Set-ADUser -Identity "jdoe" -Email "john.doe@test.org" -OfficePhone "1-800-276-2305"
+Set-ADUser -Identity "jdoe" -Enabled:$false
+```
+
+## Reset Password
+```powershell
+Set-ADAccountPassword -Identity "jdoe" -Reset -NewPassword (ConvertTo-SecureString "Newpass234@" -AsPlainText -Force)
+Set-ADUser -Identity "jdoe" -ChangePasswordAtLogon $true
+```
+
+## Unlock User Account
+```powershell
+Unlock-ADAccount -Identity "jdoe"
+```
+
+## Create a Group
+```powershell
+New-ADGroup -Name "NewGroup" -Path "OU=IT","OU=Department","DC=test","DC=org" -GroupScope Global
+Add-ADGroupMember -Identity "NewGroup" -Members "jdoe"
+Get-ADGroup -Identity "NewGroup"
+$group = Get-ADGroup -Identity "NewGroup"
+```
+
+## Create a Basic Function
+```powershell
+function Test-Spacex() {
+    param(
+        $pingCount
+    )
+    Test-Connection spacex.com -Count -$pingCount
+}
+Test-Spacex -pingCount 2
+```
+
+## Create Advanced Function
+```powershell
+function Test-Spacex() {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)]
+        [Int32]$pingCount
+    )
+    Test-Connection spacex.com -Count -$pingCount
+}
+Test-Spacex -pingCount 2
+```
+
+## Create a Custom Module
+```powershell
+function Test-Spacex() {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)]
+        [Int32]$pingCount
+    )
+    Test-Connection spacex.com -Count -$pingCount
+}
+Test-Spacex -pingCount 2
+# Change file extension to .psm1
+Import-Module .\SpaceX.psm1
+Export-ModuleMember -Function Test-Spacex
+New-ModuleManifest -Path .\TestSpaceX\Test-Spacex.psd1
+```
+
+## Downloading Files
+```powershell
+Invoke-WebRequest -Uri https://duckduckgo.com/?q=images&ia=images&iax=images -OutFile C:\test\test.png
+```
+
+## Scraping HTML
+```powershell
+$pokemon = Invoke-WebRequest -Uri https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_by_National_Pok%C3%A9dex_number -UseBasicParsing
+$pokemon.Links | Select href | Out-File pkmn.txt
+```
